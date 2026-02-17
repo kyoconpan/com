@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>servicios · estudio rosa lima</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+        }
+
+        body {
+            background-color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        /* contenedor principal estilo dashboard */
+        .dashboard {
+            max-width: 1400px;
+            width: 100%;
+        }
+
+        /* header estilo home assistant */
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 3rem;
+            padding: 0 0.5rem;
+        }
+
+        .live-indicator {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .live-badge {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background-color: #f9a8d4; /* rosa suave */
+            padding: 0.6rem 1.5rem;
+            border-radius: 40px;
+            border: 2px solid #b7f0b1; /* verde lima */
+            font-weight: 600;
+            color: #1e3a1e;
+            font-size: 1rem;
+        }
+
+        .live-badge .dot {
+            width: 12px;
+            height: 12px;
+            background-color: #b7f0b1;
+            border-radius: 50%;
+            border: 2px solid #1e3a1e;
+        }
+
+        .location {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #1e3a1e;
+            background-color: #e6ffe6;
+            padding: 0.6rem 1.5rem;
+            border-radius: 40px;
+            border: 2px solid #f9a8d4;
+        }
+
+        .time-temp {
+            display: flex;
+            gap: 1rem;
+            color: #1e3a1e;
+            font-weight: 600;
+        }
+
+        .time-temp span {
+            background-color: #f9f9f9;
+            padding: 0.6rem 1.5rem;
+            border-radius: 40px;
+            border: 2px solid #b7f0b1;
+        }
+
+        /* grid principal estilo cards inteligentes */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-bottom: 2.5rem;
+        }
+
+        /* card base - estilo home dashboard */
+        .service-card {
+            background-color: #ffffff;
+            border: 3px solid #f9a8d4; /* rosa suave */
+            border-radius: 35px;
+            padding: 2rem 1.5rem;
+            box-shadow: 15px 15px 0 #b7f0b1; /* verde lima */
+            transition: all 0.2s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .service-card:hover {
+            transform: translate(-3px, -3px);
+            box-shadow: 18px 18px 0 #f9a8d4;
+            border-color: #b7f0b1;
+        }
+
+        /* header de card como dispositivo */
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .device-name {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .device-name h3 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #1e3a1e;
+            letter-spacing: -0.5px;
+        }
+
+        .device-icon {
+            background-color: #fff0f7;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 20px;
+            border: 2px solid #b7f0b1;
+            font-size: 2.2rem;
+        }
+
+        .status-badge {
+            background-color: #b7f0b1;
+            color: #1e3a1e;
+            font-weight: 700;
+            font-size: 0.9rem;
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            border: 2px solid #f9a8d4;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* área de arte / visualización */
+        .art-display {
+            background-color: #fafafa;
+            border: 3px dashed #f9a8d4;
+            border-radius: 30px;
+            padding: 1.5rem;
+            margin: 1rem 0 1.5rem;
+            background-image: radial-gradient(circle at 10px 10px, #ffe6f0 2px, transparent 2px);
+            background-size: 30px 30px;
+        }
+
+        .artwork {
+            background-color: white;
+            border-radius: 25px;
+            padding: 1.2rem;
+            border: 3px solid #b7f0b1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .art-image {
+            width: 100%;
+            aspect-ratio: 1/0.9;
+            background: linear-gradient(145deg, #fff0f7, #ffffff);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #f9a8d4;
+            margin-bottom: 1rem;
+        }
+
+        .art-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 18px;
+        }
+
+        /* svg específicos para cada arte */
+        .art-image svg {
+            width: 80%;
+            height: 80%;
+        }
+
+        .art-label {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            font-weight: 600;
+            color: #1e3a1e;
+        }
+
+        .art-label span:last-child {
+            color: #f9a8d4;
+            background-color: #1e3a1e;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-size: 0.9rem;
+        }
+
+        /* medidores estilo smart home */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .metric-item {
+            background-color: #f5f5f5;
+            border-radius: 25px;
+            padding: 1rem;
+            border: 2px solid #f9a8d4;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .metric-label {
+            font-size: 0.85rem;
+            color: #557355;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .metric-value {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #1e3a1e;
+            display: flex;
+            align-items: baseline;
+            gap: 0.3rem;
+        }
+
+        .metric-value small {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #f9a8d4;
+        }
+
+        .power-bar {
+            height: 8px;
+            background-color: #e0e0e0;
+            border-radius: 20px;
+            margin-top: 0.5rem;
+            overflow: hidden;
+        }
+
+        .power-fill {
+            height: 100%;
+            width: 67%;
+            background-color: #b7f0b1;
+            border-radius: 20px;
+        }
+
+        /* precio estilo dispositivo */
+        .price-module {
+            background-color: #1e3a1e;
+            border-radius: 30px;
+            padding: 1.2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 3px solid #f9a8d4;
+            margin: 0.5rem 0;
+        }
+
+        .price-left {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .price-label {
+            color: #b7f0b1;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .price-value {
+            color: white;
+            font-size: 2.2rem;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .price-value small {
+            font-size: 1rem;
+            color: #f9a8d4;
+            font-weight: 600;
+        }
+
+        .price-icon {
+            background-color: #f9a8d4;
+            width: 50px;
+            height: 50px;
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            border: 3px solid #b7f0b1;
+        }
+
+        /* playlist / features estilo lista */
+        .playlist {
+            background-color: #fff0f7;
+            border-radius: 30px;
+            padding: 1.2rem;
+            border: 2px solid #b7f0b1;
+        }
+
+        .playlist-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.8rem 0;
+            border-bottom: 2px dotted #f9a8d4;
+            font-weight: 600;
+            color: #1e3a1e;
+        }
+
+        .playlist-item:last-child {
+            border-bottom: none;
+        }
+
+        .item-name {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .item-bullet {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: #f9a8d4;
+        }
+
+        .item-value {
+            background-color: #b7f0b1;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            border: 2px solid #f9a8d4;
+        }
+
+        /* botón estilo control */
+        .action-button {
+            background-color: #f9a8d4;
+            border: none;
+            color: #1e3a1e;
+            font-weight: 800;
+            font-size: 1.2rem;
+            padding: 1.2rem;
+            border-radius: 40px;
+            border: 3px solid #b7f0b1;
+            box-shadow: 8px 8px 0 #b7f0b1;
+            cursor: pointer;
+            transition: all 0.15s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .action-button:hover {
+            background-color: #b7f0b1;
+            border-color: #f9a8d4;
+            box-shadow: 8px 8px 0 #f9a8d4;
+        }
+
+        /* footer estilo estado */
+        .status-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 3rem;
+            padding: 1.5rem;
+            background-color: #f9f9f9;
+            border-radius: 50px;
+            border: 3px solid #f9a8d4;
+        }
+
+        .now-playing {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-weight: 600;
+            color: #1e3a1e;
+        }
+
+        .now-icon {
+            width: 16px;
+            height: 16px;
+            border-radius: 6px;
+            background-color: #f9a8d4;
+            border: 2px solid #b7f0b1;
+            display: inline-block;
+        }
+
+        .now-playing .artist {
+            color: #f9a8d4;
+            background-color: #1e3a1e;
+            padding: 0.4rem 1.2rem;
+            border-radius: 40px;
+        }
+
+        .device-status {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .device-status span {
+            background-color: #e6ffe6;
+            padding: 0.4rem 1.5rem;
+            border-radius: 40px;
+            border: 2px solid #b7f0b1;
+            font-weight: 600;
+        }
+
+        .device-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: #f9a8d4;
+            border: 2px solid #b7f0b1;
+            display: inline-block;
+        }
+
+        .contact-message {
+            margin-top: 2.5rem;
+            text-align: center;
+            font-weight: 600;
+            color: #1e3a1e;
+            background-color: #fff0f7;
+            border-radius: 30px;
+            padding: 1.2rem 1.5rem;
+            border: 3px solid #b7f0b1;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .contact-message p {
+            margin-bottom: 0.4rem;
+        }
+
+        .contact-button {
+            margin-top: 0.8rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.6rem 1.4rem;
+            border-radius: 999px;
+            border: 2px solid #1e3a1e;
+            background-color: #1e3a1e;
+            color: #fff;
+            font-weight: 700;
+            text-decoration: none;
+            font-size: 0.95rem;
+        }
+
+        .contact-button span {
+            font-size: 1.1rem;
+        }
+
+        .audio-player {
+            margin-top: 1rem;
+        }
+
+        /* responsive */
+        @media (max-width: 1000px) {
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 700px) {
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .top-bar {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: flex-start;
+            }
+            
+            body {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard">
+        <!-- top bar estilo live camera -->
+        <div class="top-bar">
+            <div class="live-indicator">
+                <div class="live-badge">
+                    <span class="dot"></span>
+                    KYOBI
+                </div>
+                <div class="location">
+                    COMMISSIONS
+                </div>
+            </div>
+            <div class="time-temp"></div>
+        </div>
+
+        <!-- servicios grid -->
+        <div class="services-grid">
+            <!-- BUST UP CARD -->
+            <div class="service-card">
+                <div class="card-header">
+                    <div class="device-name">
+                        <div class="device-icon">🎨</div>
+                        <h3>BUST UP</h3>
+                    </div>
+                    <div class="status-badge">icono</div>
+                </div>
+
+                <!-- arte display -->
+                <div class="art-display">
+                    <div class="artwork">
+                        <div class="art-image">
+                            <img src="bust%20up.png" alt="Ejemplo de ilustración Bust Up">
+                        </div>
+                        <div class="art-label">
+                            <span>portrait series</span>
+                            <span>4K</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- metrics como smart home -->
+                <div class="metrics-grid">
+                    <div class="metric-item">
+                        <span class="metric-label">resolution</span>
+                        <div class="metric-value">1500x1500 <small>pixeles</small></div>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">formato</span>
+                        <div class="metric-value">png</div>
+                    </div>
+                </div>
+
+                <!-- precio módulo -->
+                <div class="price-module">
+                    <div class="price-left">
+                        <span class="price-label">smart price</span>
+                        <div class="price-value">$15 <small>USD</small></div>
+                    </div>
+                    <div class="price-icon">✦</div>
+                </div>
+
+                <!-- características estilo playlist -->
+                <div class="playlist">
+                    <div class="playlist-item">
+                        <div class="item-name"><span class="item-bullet"></span> personaje extra</div>
+                        <div class="item-value">8 USD</div>
+                    </div>
+                </div>
+
+                
+            </div>
+
+            <!-- HALFBODY CARD -->
+            <div class="service-card">
+                <div class="card-header">
+                    <div class="device-name">
+                        <div class="device-icon">✏️</div>
+                        <h3>HALFBODY</h3>
+                    </div>
+                    <div class="status-badge">medio cuerpo</div>
+                </div>
+
+                <div class="art-display">
+                    <div class="artwork">
+                        <div class="art-image">
+                            <img src="halfbody.png" alt="Ejemplo de ilustración Halfbody">
+                        </div>
+                        <div class="art-label">
+                            <span>dynamic poses</span>
+                            <span>HDR</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="metrics-grid">
+                    <div class="metric-item">
+                        <span class="metric-label">resolution</span>
+                        <div class="metric-value">3000x3000 <small>pixeles</small></div>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">formato</span>
+                        <div class="metric-value">png</div>
+                    </div>
+                </div>
+
+                <div class="price-module">
+                    <div class="price-left">
+                        <span class="price-label">smart price</span>
+                        <div class="price-value">$25 <small>USD</small></div>
+                    </div>
+                    <div class="price-icon">⚡</div>
+                </div>
+
+                <div class="playlist">
+                    <div class="playlist-item">
+                        <div class="item-name"><span class="item-bullet"></span> personaje extra</div>
+                        <div class="item-value">12 USD</div>
+                    </div>
+                </div>
+
+                
+            </div>
+
+            <!-- FULLBODY CARD -->
+            <div class="service-card">
+                <div class="card-header">
+                    <div class="device-name">
+                        <div class="device-icon">🖌️</div>
+                        <h3>FULLBODY</h3>
+                    </div>
+                    <div class="status-badge">cuerpo completo</div>
+                </div>
+
+                <div class="art-display">
+                    <div class="artwork">
+                        <div class="art-image">
+                            <img src="fullbody.png" alt="Ejemplo de ilustración Fullbody">
+                        </div>
+                        <div class="art-label">
+                            <span>full scene</span>
+                            <span>8K</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="metrics-grid">
+                    <div class="metric-item">
+                        <span class="metric-label">resolution</span>
+                        <div class="metric-value">4000x4000 <small>pixeles</small></div>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">formato</span>
+                        <div class="metric-value">png</div>
+                    </div>
+                </div>
+
+                <div class="price-module">
+                    <div class="price-left">
+                        <span class="price-label">smart price</span>
+                        <div class="price-value">$35 <small>USD</small></div>
+                    </div>
+                    <div class="price-icon">🌟</div>
+                </div>
+
+                <div class="playlist">
+                    <div class="playlist-item">
+                        <div class="item-name"><span class="item-bullet"></span> personaje extra</div>
+                        <div class="item-value">25 USD</div>
+                    </div>
+                </div>
+
+                
+            </div>
+        </div>
+
+        <div class="contact-message">
+            <p>si te interesa alguno, escribeme a mi instagram : <strong>kyobi.exe</strong></p>
+            <p>if you are interested in any of them, write me on instagram: <strong>kyobi.exe</strong></p>
+            <a class="contact-button" href="https://www.instagram.com/kyobi.exe/" target="_blank" rel="noopener noreferrer">
+                <span>📷</span>
+                <span>ir a mi instagram</span>
+            </a>
+        </div>
+
+        <!-- footer estilo evening playlist / dispositivos -->
+        <div class="status-footer">
+            <div class="now-playing">
+                <span class="now-icon"></span>
+                <span>Evening Playlist · </span>
+                <span class="artist">Mag-ni-ty</span>
+                <span>LUNA · K3 · D1</span>
+            </div>
+            <div class="device-status">
+                <span>Smart TV</span>
+                <span>Smart plug 65W</span>
+                <span class="device-dot"></span>
+            </div>
+            <div class="audio-player">
+                <audio controls autoplay>
+                    <source src="Japan.mp3" type="audio/mpeg">
+                    Your browser does not support the audio element.
+                </audio>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
