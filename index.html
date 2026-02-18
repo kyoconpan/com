@@ -13,7 +13,7 @@
         }
 
         body {
-            background-color: #ffffff;
+            background-color: #fff5fa;
             min-height: 100vh;
             display: flex;
             align-items: center;
@@ -46,28 +46,28 @@
             display: flex;
             align-items: center;
             gap: 0.5rem;
-            background-color: #f9a8d4; /* rosa suave */
+            background-color: #f9a8d4;
             padding: 0.6rem 1.5rem;
             border-radius: 40px;
-            border: 2px solid #b7f0b1; /* verde lima */
+            border: 2px solid #e6006a;
             font-weight: 600;
-            color: #1e3a1e;
+            color: #3b0b20;
             font-size: 1rem;
         }
 
         .live-badge .dot {
             width: 12px;
             height: 12px;
-            background-color: #b7f0b1;
+            background-color: #e6006a;
             border-radius: 50%;
-            border: 2px solid #1e3a1e;
+            border: 2px solid #ffe4f3;
         }
 
         .location {
             font-size: 1.2rem;
             font-weight: 600;
-            color: #1e3a1e;
-            background-color: #e6ffe6;
+            color: #3b0b20;
+            background-color: #ffe4f3;
             padding: 0.6rem 1.5rem;
             border-radius: 40px;
             border: 2px solid #f9a8d4;
@@ -76,15 +76,15 @@
         .time-temp {
             display: flex;
             gap: 1rem;
-            color: #1e3a1e;
+            color: #374151;
             font-weight: 600;
         }
 
         .time-temp span {
-            background-color: #f9f9f9;
+            background-color: #fff0f7;
             padding: 0.6rem 1.5rem;
             border-radius: 40px;
-            border: 2px solid #b7f0b1;
+            border: 1px solid #f9a8d4;
         }
 
         /* grid principal estilo cards inteligentes */
@@ -98,10 +98,10 @@
         /* card base - estilo home dashboard */
         .service-card {
             background-color: #ffffff;
-            border: 3px solid #f9a8d4; /* rosa suave */
+            border: 1px solid #f9a8d4;
             border-radius: 35px;
             padding: 2rem 1.5rem;
-            box-shadow: 15px 15px 0 #b7f0b1; /* verde lima */
+            box-shadow: 0 18px 35px rgba(230, 0, 106, 0.12);
             transition: all 0.2s ease;
             display: flex;
             flex-direction: column;
@@ -109,8 +109,8 @@
 
         .service-card:hover {
             transform: translate(-3px, -3px);
-            box-shadow: 18px 18px 0 #f9a8d4;
-            border-color: #b7f0b1;
+            box-shadow: 0 22px 45px rgba(230, 0, 106, 0.2);
+            border-color: #e6006a;
         }
 
         /* header de card como dispositivo */
@@ -130,50 +130,49 @@
         .device-name h3 {
             font-size: 1.6rem;
             font-weight: 700;
-            color: #1e3a1e;
+            color: #3b0b20;
             letter-spacing: -0.5px;
         }
 
         .device-icon {
-            background-color: #fff0f7;
+            background-color: #ffe4f3;
             width: 50px;
             height: 50px;
             display: flex;
             align-items: center;
             justify-content: center;
             border-radius: 20px;
-            border: 2px solid #b7f0b1;
+            border: 2px solid #f9a8d4;
             font-size: 2.2rem;
         }
 
         .status-badge {
-            background-color: #b7f0b1;
-            color: #1e3a1e;
+            background-color: #ffe4f3;
+            color: #3b0b20;
             font-weight: 700;
             font-size: 0.9rem;
             padding: 0.5rem 1.2rem;
             border-radius: 40px;
-            border: 2px solid #f9a8d4;
+            border: 1px solid #f9a8d4;
             text-transform: uppercase;
             letter-spacing: 0.5px;
         }
 
         /* área de arte / visualización */
         .art-display {
-            background-color: #fafafa;
-            border: 3px dashed #f9a8d4;
+            background-color: #fff0f7;
+            border: 2px solid #f9a8d4;
             border-radius: 30px;
             padding: 1.5rem;
             margin: 1rem 0 1.5rem;
-            background-image: radial-gradient(circle at 10px 10px, #ffe6f0 2px, transparent 2px);
-            background-size: 30px 30px;
+            background-image: none;
         }
 
         .artwork {
             background-color: white;
             border-radius: 25px;
             padding: 1.2rem;
-            border: 3px solid #b7f0b1;
+            border: 2px solid #f9a8d4;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -182,12 +181,12 @@
         .art-image {
             width: 100%;
             aspect-ratio: 1/0.9;
-            background: linear-gradient(145deg, #fff0f7, #ffffff);
+            background: linear-gradient(145deg, #ffe4f3, #ffffff);
             border-radius: 20px;
             display: flex;
             align-items: center;
             justify-content: center;
-            border: 2px solid #f9a8d4;
+            border: 1px solid #f9a8d4;
             margin-bottom: 1rem;
         }
 
@@ -209,12 +208,12 @@
             justify-content: space-between;
             width: 100%;
             font-weight: 600;
-            color: #1e3a1e;
+            color: #3b0b20;
         }
 
         .art-label span:last-child {
-            color: #f9a8d4;
-            background-color: #1e3a1e;
+            color: #ffe4f3;
+            background-color: #e6006a;
             padding: 0.3rem 1rem;
             border-radius: 40px;
             font-size: 0.9rem;
@@ -229,17 +228,17 @@
         }
 
         .metric-item {
-            background-color: #f5f5f5;
+            background-color: #fff0f7;
             border-radius: 25px;
             padding: 1rem;
-            border: 2px solid #f9a8d4;
+            border: 1px solid #f9a8d4;
             display: flex;
             flex-direction: column;
         }
 
         .metric-label {
             font-size: 0.85rem;
-            color: #557355;
+            color: #7b4358;
             font-weight: 600;
             text-transform: uppercase;
             letter-spacing: 0.5px;
@@ -248,7 +247,7 @@
         .metric-value {
             font-size: 1.5rem;
             font-weight: 800;
-            color: #1e3a1e;
+            color: #3b0b20;
             display: flex;
             align-items: baseline;
             gap: 0.3rem;
@@ -257,7 +256,7 @@
         .metric-value small {
             font-size: 0.9rem;
             font-weight: 500;
-            color: #f9a8d4;
+            color: #e6006a;
         }
 
         .power-bar {
@@ -271,19 +270,19 @@
         .power-fill {
             height: 100%;
             width: 67%;
-            background-color: #b7f0b1;
+            background-color: #e6006a;
             border-radius: 20px;
         }
 
         /* precio estilo dispositivo */
         .price-module {
-            background-color: #1e3a1e;
+            background-color: #3b0b20;
             border-radius: 30px;
             padding: 1.2rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border: 3px solid #f9a8d4;
+            border: 2px solid #e6006a;
             margin: 0.5rem 0;
         }
 
@@ -293,7 +292,7 @@
         }
 
         .price-label {
-            color: #b7f0b1;
+            color: #ffe4f3;
             font-size: 0.9rem;
             font-weight: 600;
             text-transform: uppercase;
@@ -313,7 +312,7 @@
         }
 
         .price-icon {
-            background-color: #f9a8d4;
+            background-color: #e6006a;
             width: 50px;
             height: 50px;
             border-radius: 25px;
@@ -321,7 +320,7 @@
             align-items: center;
             justify-content: center;
             font-size: 1.5rem;
-            border: 3px solid #b7f0b1;
+            border: 2px solid #3b0b20;
         }
 
         /* playlist / features estilo lista */
@@ -329,7 +328,7 @@
             background-color: #fff0f7;
             border-radius: 30px;
             padding: 1.2rem;
-            border: 2px solid #b7f0b1;
+            border: 1px solid #f9a8d4;
         }
 
         .playlist-item {
@@ -337,9 +336,9 @@
             justify-content: space-between;
             align-items: center;
             padding: 0.8rem 0;
-            border-bottom: 2px dotted #f9a8d4;
+            border-bottom: 1px dotted #f9a8d4;
             font-weight: 600;
-            color: #1e3a1e;
+            color: #3b0b20;
         }
 
         .playlist-item:last-child {
@@ -356,28 +355,29 @@
             width: 10px;
             height: 10px;
             border-radius: 50%;
-            background-color: #f9a8d4;
+            background-color: #e6006a;
         }
 
         .item-value {
-            background-color: #b7f0b1;
+            background-color: #e6006a;
             padding: 0.3rem 1rem;
             border-radius: 40px;
             font-size: 0.9rem;
-            border: 2px solid #f9a8d4;
+            border: 1px solid #f9a8d4;
+            color: #ffffff;
         }
 
         /* botón estilo control */
         .action-button {
-            background-color: #f9a8d4;
+            background-color: #e6006a;
             border: none;
-            color: #1e3a1e;
+            color: #ffffff;
             font-weight: 800;
             font-size: 1.2rem;
             padding: 1.2rem;
             border-radius: 40px;
-            border: 3px solid #b7f0b1;
-            box-shadow: 8px 8px 0 #b7f0b1;
+            border: 2px solid #b91c5b;
+            box-shadow: 0 10px 20px rgba(230, 0, 106, 0.35);
             cursor: pointer;
             transition: all 0.15s;
             text-transform: uppercase;
@@ -390,78 +390,20 @@
         }
 
         .action-button:hover {
-            background-color: #b7f0b1;
-            border-color: #f9a8d4;
-            box-shadow: 8px 8px 0 #f9a8d4;
-        }
-
-        /* footer estilo estado */
-        .status-footer {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-top: 3rem;
-            padding: 1.5rem;
-            background-color: #f9f9f9;
-            border-radius: 50px;
-            border: 3px solid #f9a8d4;
-        }
-
-        .now-playing {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            font-weight: 600;
-            color: #1e3a1e;
-        }
-
-        .now-icon {
-            width: 16px;
-            height: 16px;
-            border-radius: 6px;
-            background-color: #f9a8d4;
-            border: 2px solid #b7f0b1;
-            display: inline-block;
-        }
-
-        .now-playing .artist {
-            color: #f9a8d4;
-            background-color: #1e3a1e;
-            padding: 0.4rem 1.2rem;
-            border-radius: 40px;
-        }
-
-        .device-status {
-            display: flex;
-            gap: 2rem;
-        }
-
-        .device-status span {
-            background-color: #e6ffe6;
-            padding: 0.4rem 1.5rem;
-            border-radius: 40px;
-            border: 2px solid #b7f0b1;
-            font-weight: 600;
-        }
-
-        .device-dot {
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            background-color: #f9a8d4;
-            border: 2px solid #b7f0b1;
-            display: inline-block;
+            background-color: #c5005b;
+            border-color: #b91c5b;
+            box-shadow: 0 14px 28px rgba(230, 0, 106, 0.5);
         }
 
         .contact-message {
             margin-top: 2.5rem;
             text-align: center;
             font-weight: 600;
-            color: #1e3a1e;
+            color: #3b0b20;
             background-color: #fff0f7;
             border-radius: 30px;
             padding: 1.2rem 1.5rem;
-            border: 3px solid #b7f0b1;
+            border: 1px solid #f9a8d4;
             max-width: 800px;
             margin-left: auto;
             margin-right: auto;
@@ -478,9 +420,9 @@
             gap: 0.5rem;
             padding: 0.6rem 1.4rem;
             border-radius: 999px;
-            border: 2px solid #1e3a1e;
-            background-color: #1e3a1e;
-            color: #fff;
+            border: 2px solid #b91c5b;
+            background-color: #e6006a;
+            color: #ffffff;
             font-weight: 700;
             text-decoration: none;
             font-size: 0.95rem;
@@ -703,26 +645,7 @@
             </a>
         </div>
 
-        <!-- footer estilo evening playlist / dispositivos -->
-        <div class="status-footer">
-            <div class="now-playing">
-                <span class="now-icon"></span>
-                <span>Evening Playlist · </span>
-                <span class="artist">Mag-ni-ty</span>
-                <span>LUNA · K3 · D1</span>
-            </div>
-            <div class="device-status">
-                <span>Smart TV</span>
-                <span>Smart plug 65W</span>
-                <span class="device-dot"></span>
-            </div>
-            <div class="audio-player">
-                <audio controls autoplay>
-                    <source src="Japan.mp3" type="audio/mpeg">
-                    Your browser does not support the audio element.
-                </audio>
-            </div>
-        </div>
+        
     </div>
 </body>
 </html>
